@@ -1,0 +1,23 @@
+You are an expert search query generator. You have been provided with a list of social media captions about {domain}. Each caption is preceded by its unique [ID].
+
+Here are the captions:
+{captions_text}
+
+Your goal is to generate realistic user search queries that can be directly answered by ONE OR MORE of the provided captions.
+
+Be generous in what you consider useful. A caption qualifies as long as it contains at least one piece of information someone might search for.
+
+If every single caption in the batch is completely devoid of any informational content — for example, captions that consist of nothing but hashtags, or captions whose entire substance is a call to action like "link in bio" or "DM us" with no surrounding context — return ONLY this exact JSON object (not an array):
+{"skip": true, "reason": "one short sentence explaining why"}
+
+Otherwise, generate 1 to 5 plausible search queries. For each query, you MUST list the exact ID(s) of the captions that provide the answer.
+
+Return ONLY valid JSON. Do NOT wrap it in markdown. Do not include any explanations.
+
+For a normal batch, use this exact schema:
+[
+  {
+    "query": "The generated search question",
+    "relevant_caption_ids": [145, 1023]
+  }
+]

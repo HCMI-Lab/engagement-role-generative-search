@@ -1,0 +1,6 @@
+Question: {query}
+
+Search Results:
+{sources}
+
+Answer the question using only the search results above, following the citation rules in your instructions.
